@@ -1,0 +1,29 @@
+name: Build GD Toolkit (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Windows mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: Win64
+          build-config: Release
+
+      - name: Upload .geode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: GD-Toolkit-Windows
+          path: ${{ steps.build.outputs.output }}/*.geode
+          if-no-files-found: error
